@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b1c"><meta name="description" content="بازی‌لند؛ فروشگاه و مرکز دانلود بازی">
+<link rel="manifest" href="manifest.json">
+<title>بازی‌لند | دنیای بازی‌ها</title>
+<style>
+:root{--bg:#0b0812;--panel:#171021;--panel2:#21152f;--purple:#9b5cff;--pink:#d65cff;--text:#f7f1ff;--muted:#b8a9c9;--line:#342343}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#3b1760 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#100b1ceF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1100px;margin:auto;padding:16px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:24px;font-weight:900}.brand span{color:var(--purple)}.tag{font-size:12px;color:var(--muted)}
+button,.btn{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(135deg,var(--purple),var(--pink));color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
+.hero{padding:34px 0 24px}.hero h1{font-size:clamp(28px,6vw,48px);margin:8px 0}.hero p{color:var(--muted);line-height:1.9;max-width:650px}.pill{display:inline-block;border:1px solid #7045a0;color:#d9bdff;border-radius:30px;padding:7px 12px;font-size:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 22px}.stat,.panel,.game{background:linear-gradient(145deg,var(--panel),#120d1b);border:1px solid var(--line);border-radius:18px;padding:15px}.stat b{display:block;font-size:21px;color:#d9b7ff}.stat small{color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input,.field input,.field select,.field textarea{width:100%;padding:13px;border-radius:11px;border:1px solid var(--line);background:#0e0a16;color:white;outline:none}.toolbar input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.game{padding:0;overflow:hidden}.cover{height:125px;background:linear-gradient(135deg,#321653,#5d2a8c 55%,#20112e);display:grid;place-items:center;font-size:48px}.gamebody{padding:14px}.game h3{margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.7}.meta{display:flex;justify-content:space-between;gap:8px;margin:10px 0;color:var(--muted);font-size:12px}.game .download{width:100%;margin-top:8px}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+section{margin:26px 0}h2{font-size:21px}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:13px;color:#d9c9ec}.notice{background:#25172f;border:1px solid #7045a0;padding:13px;border-radius:13px;color:#e6d6fa;font-size:13px;line-height:1.8}
+footer{border-top:1px solid var(--line);margin-top:35px;color:var(--muted);font-size:12px;line-height:1.9}
+dialog{width:min(560px,calc(100% - 24px));border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);padding:20px}dialog::backdrop{background:#000b}.close{float:left}
+@media(max-width:560px){.wrap{padding:13px}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:11px}.stat b{font-size:17px}.top .tag{display:none}.hero{padding-top:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div><div class="brand">🎮 بازی<span>‌لند</span></div><div class="tag">دنیای بازی‌ها، یک کلیک تا دانلود</div></div><button id="openUpload">＋ آپلود بازی</button></div></header>
+<main class="wrap">
+<div class="hero"><span class="pill">GAME ZONE • نسخه آزمایشی موبایل</span><h1>بازی بعدی‌ات اینجاست!</h1><p>بازی‌ها را پیدا کن، مشخصاتشان را ببین و دانلود کن. اگر سازنده یا ناشر بازی هستی، فایل بازی خودت را برای نمایش در این نسخه آزمایشی اضافه کن.</p><div class="actions"><button onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">مشاهده بازی‌ها</button><button class="secondary" id="heroUpload">ارسال بازی</button></div></div>
+<div class="stats"><div class="stat"><b id="count">۰</b><small>بازی ثبت‌شده</small></div><div class="stat"><b>رایگان</b><small>ثبت در نسخه آزمایشی</small></div><div class="stat"><b>۲۴/۷</b><small>دسترسی به سایت</small></div></div>
+<section id="catalog"><h2>🎯 آرشیو بازی‌ها</h2><div class="toolbar"><input id="search" placeholder="جست‌وجوی نام بازی..."><select id="filter" class="field" style="max-width:150px;margin:0"><option value="all">همه بازی‌ها</option><option value="free">رایگان</option><option value="paid">ویژه</option></select></div><div id="games" class="grid"></div></section>
+<section><div class="panel"><h2>💜 بازی‌ساز هستی؟</h2><p class="muted">با دکمه «آپلود بازی» عنوان، توضیحات و فایل بازی خودت را اضافه کن. فقط فایل‌هایی را بارگذاری کن که مالکشان هستی یا اجازه انتشارشان را داری.</p><button id="openUpload2">آپلود بازی جدید</button></div></section>
+<div class="notice">توجه: این خروجی یک نمونه قابل اجرا روی گوشی است. اطلاعات و فایل‌ها فعلاً فقط در همین مرورگر ذخیره می‌شوند و برای همه بازدیدکنندگان مشترک نیستند. برای سایت عمومی واقعی باید سرور، پایگاه داده، فضای ذخیره‌سازی آنلاین، حساب کاربری و درگاه پرداخت به آن متصل شود.</div>
+</main>
+<footer><div class="wrap">© بازی‌لند — نام و محتوای بازی‌ها متعلق به صاحبان آن‌هاست. نسخه آزمایشی؛ پرداخت آنلاین هنوز فعال نشده است.</div></footer>
+<dialog id="uploadDialog"><button class="secondary close" id="closeDialog">بستن</button><h2>آپلود بازی</h2><form id="uploadForm">
+<div class="field"><label>نام بازی</label><input name="title" required maxlength="60" placeholder="مثلاً بازی ماجراجویی"></div>
+<div class="field"><label>توضیحات</label><textarea name="desc" rows="3" maxlength="400" placeholder="درباره بازی بنویس..."></textarea></div>
+<div class="field"><label>دسته‌بندی</label><select name="category"><option>اندروید</option><option>ویندوز</option><option>HTML5</option><option>سایر</option></select></div>
+<div class="field"><label>نوع انتشار</label><select name="price"><option value="free">رایگان</option><option value="paid">ویژه (فعلاً بدون پرداخت)</option></select></div>
+<div class="field"><label>فایل بازی (حداکثر 100 مگابایت)</label><input name="file" type="file" required></div>
+<div class="notice">فایل انتخابی در حافظه همین مرورگر ذخیره می‌شود؛ برای انتشار عمومی باید سرور آنلاین راه‌اندازی شود.</div>
+<button style="width:100%;margin-top:14px">ثبت بازی</button></form></dialog>
+<script>
+const DB='baziland-db', STORE='games';let db;
+function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
+function all(){return new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function add(g){return new Promise((res,rej)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).add(g);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+async function render(){let data=await all(),q=document.querySelector('#search').value.trim().toLowerCase(),f=document.querySelector('#filter').value;document.querySelector('#count').textContent=fa(data.length);let items=data.filter(x=>(x.title.toLowerCase().includes(q)||x.desc.toLowerCase().includes(q))&&(f==='all'||x.price===f));let root=document.querySelector('#games');root.innerHTML='';if(!items.length){root.innerHTML='<div class="empty">هنوز بازی‌ای ثبت نشده است. اولین بازی را اضافه کن! 🎮</div>';return}items.reverse().forEach(g=>{let el=document.createElement('article');el.className='game';let cover=document.createElement('div');cover.className='cover';cover.textContent='🎮';let b=document.createElement('div');b.className='gamebody';let h=document.createElement('h3');h.textContent=g.title;let p=document.createElement('p');p.className='muted';p.textContent=g.desc||'بدون توضیحات';let m=document.createElement('div');m.className='meta';m.textContent=g.category+' • '+(g.price==='free'?'رایگان':'ویژه');let btn=document.createElement('button');btn.className='download';btn.textContent='⬇ دانلود بازی';btn.onclick=()=>{let u=URL.createObjectURL(g.file),a=document.createElement('a');a.href=u;a.download=g.filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)};b.append(h,p,m,btn);el.append(cover,b);root.append(el)})}
+const dlg=document.querySelector('#uploadDialog');['openUpload','openUpload2','heroUpload'].forEach(id=>document.getElementById(id).onclick=()=>dlg.showModal());document.querySelector('#closeDialog').onclick=()=>dlg.close();
+document.querySelector('#uploadForm').onsubmit=async e=>{e.preventDefault();let f=e.target.file.files[0];if(!f)return;if(f.size>100*1024*1024){alert('حجم فایل بیشتر از ۱۰۰ مگابایت است.');return}let g={title:e.target.title.value.trim(),desc:e.target.desc.value.trim(),category:e.target.category.value,price:e.target.price.value,file:f,filename:f.name,created:Date.now()};await add(g);e.target.reset();dlg.close();await render();alert('بازی در این مرورگر ثبت شد. برای نمایش عمومی، نسخه سروری لازم است.')};
+document.querySelector('#search').oninput=render;document.querySelector('#filter').onchange=render;
+(async()=>{await openDB();await render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})})();
+</script>
+</body></html>
